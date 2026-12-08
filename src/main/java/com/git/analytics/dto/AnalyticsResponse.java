@@ -8,5 +8,6 @@ public record AnalyticsResponse(
         int repositoryCount,
         int analyzedRepositories,
         int starCount,
-        int forksCount,
+        int forksCount
+        Map<String, Integer> languages = new HashMap<>();
 ) {}

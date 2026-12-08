@@ -24,9 +24,9 @@ public class GitHubClient {
 
     public List<GitHubRepoResponse> getRepositories(String username){
         GitHubRepoResponse[] repositories = restClient.get()
-                .uri("/users/{username}/repos?type=owner&per_page=100&page=1&fork=false", username)
+                .uri("/users/{username}/repos?type=owner&per_page=100&page=1", username)
                 .retrieve()
-                .body(GitHubUserResponse.class[]);
+                .body(GitHubRepoResponse.class[]);
         if (repositories == null) {
             return List.of();
         }
