@@ -23,6 +23,8 @@ public class AnalyticsService {
 
         int sumStars = 0;
         int sumForks = 0;
+        int repoCount = 0;
+
         //para cada repositorio na lista de user repositories, fazer tratativas. queremos contar o total de forks, o total de stars e remover os repos fork da equação.
 
         for (GitHubRepoResponse repo : userRepos) {
@@ -32,9 +34,10 @@ public class AnalyticsService {
             }
             sumStars += repo.stars;
             sumForks += repo.forks;
+            repoCount++;
         }
 
-        AnalyticsResponse analysResponse = new AnalyticsResponse(gitUser.login(), gitUser.name(), gitUser.avatarUrl(), gitUser.followers(), gitUser.publicRepos(), userRepos.length(), sumStars, sumForks );
+        AnalyticsResponse analysResponse = new AnalyticsResponse(gitUser.login(), gitUser.name(), gitUser.avatarUrl(), gitUser.followers(), gitUser.publicRepos(), repoCount, sumStars, sumForks );
         return analysResponse;
 
     }
