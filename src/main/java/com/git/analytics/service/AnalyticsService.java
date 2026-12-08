@@ -19,8 +19,22 @@ public class AnalyticsService {
 
     public AnalyticsResponse getAnalytics(String username){
         GitHubUserResponse gitUser = gitHubClient.getUser(username);
+        List<GitHubRepoResponse> userRepos = gitHubClient.getRepositories(username);
 
-        AnalyticsResponse analysResponse = new AnalyticsResponse(gitUser.login(), gitUser.name(), gitUser.avatarUrl(), gitUser.followers(), gitUser.publicRepos());
+        int sumStars = 0;
+        int sumForks = 0;
+        //para cada repositorio na lista de user repositories, fazer tratativas. queremos contar o total de forks, o total de stars e remover os repos fork da equação.
+
+        for (GitHubRepoResponse repo : userRepos) {
+            if (repo.fork()){
+                continue;
+                //continua a interação dos proximos repos, break interrompe o for inteiro
+            }
+            sumStars += repo.stars;
+            sumForks += repo.forks;
+        }
+
+        AnalyticsResponse analysResponse = new AnalyticsResponse(gitUser.login(), gitUser.name(), gitUser.avatarUrl(), gitUser.followers(), gitUser.publicRepos(), userRepos.length(), sumStars, sumForks );
         return analysResponse;
 
     }

@@ -5,5 +5,8 @@ public record AnalyticsResponse(
         String displayName,
         String avatarUrl,
         int followers,
-        int repositoryCount
+        int repositoryCount,
+        int analyzedRepositories,
+        int starCount,
+        int forksCount,
 ) {}
