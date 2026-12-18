@@ -15,11 +15,20 @@ public class GitHubClient {
             .baseUrl("https://api.github.com")
             .build();;
 
-    public GitHubUserResponse getUser(String username){
-        return restClient.get()
-                .uri("/users/{username}", username)
-                .retrieve()
-                .body(GitHubUserResponse.class);
+    public GitHubUserResponse getUser(String username) {
+        try {
+            return restClient.get()
+                    .uri("/users/{username}", username)
+                    .retrieve()
+                    .body(GitHubUserResponse.class);
+
+        }
+        catch (HttpClientErrorException.NotFound ex) {
+            throw new GitHubUserNotFoundException(username, ex);
+        }
+        catch (HttpServerErrorException.BadGateway ex){
+            throw new GitHubUnavailableException(ex);
+        }
     }
 
     public List<GitHubRepoResponse> getRepositories(String username){
